@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIQMA FOODS | Order online in Halishahar, Chattogram</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1c15;--card:#182a20;--ink:#f2f5ec;--mute:#a9bbae;--gold:#f5b41f;--line:#ffffff17;--glass:#182a20cc}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:radial-gradient(900px 500px at 85% 0,#f5b41f1f,transparent 70%) var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;padding-bottom:110px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#0f1c15d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:12px;height:68px}
+.brand{font:700 22px Fraunces,serif;margin-right:auto}
+.badge{font-size:13px;font-weight:800;border:1px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.badge::before{content:"●";margin-right:6px;color:#5fdc8b}.badge.closed::before{color:#ff7a70}
+a{color:var(--gold);text-decoration:none;font-weight:800}
+button{font:800 14px Manrope,sans-serif;cursor:pointer;border:1px solid var(--line);border-radius:99px;background:#ffffff0d;color:var(--ink);padding:9px 18px;transition:.2s}
+button:hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gold{background:var(--gold);border-color:var(--gold);color:#1b1503}
+.hero{padding-top:64px;padding-bottom:36px}
+.hero h1{font-size:clamp(2.5rem,8vw,5rem);max-width:13ch}
+.hero p{color:var(--mute);max-width:48ch;font-size:18px}
+#tabs{position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:4;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:var(--bg)}
+#tabs button{white-space:nowrap}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:12px 0 56px}
+.dish{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s}
+.dish:hover{transform:translateY(-4px);border-color:#f5b41f80;box-shadow:0 18px 40px #0007}
+.pic{height:140px;display:grid;place-items:center;font-size:66px;background:radial-gradient(circle,#f5b41f40,#f5b41f08 65%,transparent)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.body p{color:var(--mute);margin:6px 0 16px;flex:1;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-size:20px;font-weight:800;color:var(--gold)}
+.qty{display:inline-flex;align-items:center;gap:10px}.qty button{padding:3px 12px}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:620px;margin:auto;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 20px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid #f5b41f66;border-radius:24px;box-shadow:0 12px 40px #0009}
+#bar[hidden]{display:none}#bar small{display:block;color:var(--mute)}
+dialog{color:var(--ink);background:#132219;border:1px solid var(--line);padding:22px;margin:0 0 0 auto;width:min(460px,100%);max-width:100%;height:100dvh;max-height:100dvh}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+.line{padding:12px 0;border-bottom:1px solid var(--line)}
+#totals .row:last-child{font-size:20px;font-weight:800;color:var(--gold)}
+.hint{color:var(--mute);font-size:14px}
+label{display:block;margin:12px 0;font-weight:600;font-size:14px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px 13px;font:16px Manrope,sans-serif;color:var(--ink);background:#0f1c15;border:1px solid var(--line);border-radius:12px}
+.wide{width:100%;margin-top:8px;padding:13px}
+#msg{color:var(--gold);font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand" id="brand"></span><span class="badge" id="badge"></span><button id="cartTop">Cart (0)</button></div></header>
+<main class="wrap">
+<div class="hero"><h1>Hot, fresh food delivered to your door</h1><p id="tagline"></p><a href="#menu">Explore the menu</a></div>
+<section id="menu"><h2>Our menu</h2><nav id="tabs" aria-label="Menu categories"></nav><div class="grid" id="dishes"></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div id="bar" hidden><div><strong id="barTotal"></strong><small id="barHint"></small></div><button class="gold" id="cartBar">View cart</button></div>
+<dialog id="drawer" aria-label="Your order">
+<div class="row"><h2>Your order</h2><button id="close">Close</button></div>
+<div id="cart"></div><div id="totals"></div>
+<label>Name<input id="name" autocomplete="name"></label>
+<label>Mobile number<input id="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+<label>Delivery area<select id="area"></select></label>
+<label>Full address<textarea id="address" rows="2"></textarea></label>
+<label>Payment<select id="pay"><option>Cash on delivery</option><option>bKash (send me instructions)</option></select></label>
+<label>Note for the kitchen<input id="note"></label>
+<div id="msg" role="status"></div>
+<button class="gold wide" id="send">Send order on WhatsApp</button>
+<button class="wide" id="copy">Copy order text</button>
+<textarea id="out" rows="8" hidden readonly aria-label="Order text"></textarea>
+</dialog>
+<script>
+/* =====================================================================
+   BUSINESS CONFIGURATION  (the only part you need to edit)
+   Open this file in Notepad, change the values, save, then upload again.
+   Rules: keep the quotes around text, keep the commas between lines,
+   and write numbers without ৳ or quotes. Use " " around text.
+   ===================================================================== */
+
+/* 1. BUSINESS INFO
+   whatsapp: country code + number, digits only (no + or spaces).
+   openTime / closeTime: 24-hour clock, Bangladesh time. "23:00" = 11 pm.
+   minimumOrder: smallest food total you accept (0 = no minimum).
+   freeDeliveryOver: free delivery from this food total (0 = never free). */
+const BUSINESS = {
+  name: "HIQMA FOODS",
+  tagline: "Cooked to order in our Halishahar kitchen and delivered around Chattogram.",
+  location: "Halishahar, Chattogram",
+  whatsapp: "8801831188573",
+  phone: "01824646212",
+  openTime: "11:00",
+  closeTime: "23:00",
+  minimumOrder: 150,
+  freeDeliveryOver: 1000
+};
+
+/* 2. MENU
+   CATEGORIES: the tabs, in the order shown.
+   To ADD a dish: copy one whole line { ... }, and change it.
+   To DELETE a dish: delete its whole line.
+   Out of stock? Change available: true to available: false.
+   category must be spelled exactly as in CATEGORIES.
+   Every dish needs a different name.
+   Photo (optional): put the picture next to this file and set
+   image: "biryani.jpg". With image: "" the emoji is shown. */
+const CATEGORIES = ["Rice meals", "Curries", "Snacks", "Drinks"];
+const MENU = [
+  { name: "Chicken biryani", price: 220, category: "Rice meals", description: "Fragrant rice with chicken, potato and egg.", emoji: "🍛", image: "", available: true },
+  { name: "Beef tehari", price: 240, category: "Rice meals", description: "Mustard oil rice with tender beef.", emoji: "🍚", image: "", available: true },
+  { name: "Bhuna khichuri", price: 200, category: "Rice meals", description: "Served with chicken curry and salad.", emoji: "🥘", image: "", available: true },
+  { name: "Beef kala bhuna", price: 320, category: "Curries", description: "Slow-cooked, dark and deeply spiced.", emoji: "🍲", image: "", available: true },
+  { name: "Chicken roast", price: 180, category: "Curries", description: "Wedding-style roast, one quarter.", emoji: "🍗", image: "", available: true },
+  { name: "Chicken roll", price: 90, category: "Snacks", description: "Paratha wrap with house sauce.", emoji: "🌯", image: "", available: true },
+  { name: "Beef shingara (4 pcs)", price: 80, category: "Snacks", description: "Crisp outside, spiced beef inside.", emoji: "🥟", image: "", available: true },
+  { name: "Borhani", price: 60, category: "Drinks", description: "Spiced yoghurt drink.", emoji: "🥛", image: "", available: true },
+  { name: "Lemon mint", price: 50, category: "Drinks", description: "Freshly squeezed and chilled.", emoji: "🍋", image: "", available: true }
+];
+
+/* 3. DELIVERY AREAS AND FEES
+   One line per area. Add, edit or delete lines as you like. */
+const DELIVERY_AREAS = [
+  { area: "Halishahar", fee: 40 },
+  { area: "Boropool", fee: 50 },
+  { area: "Agrabad", fee: 70 },
+  { area: "Pahartali", fee: 80 },
+  { area: "GEC / Nasirabad", fee: 100 }
+];
+/* ================ END OF CONFIGURATION (no edits below) ============== */
+
+const $ = id => document.getElementById(id);
+const tk = n => "৳" + n;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const live = MENU.filter(m => m.available);
+let cart = {}, cat = "All";
+try { cart = JSON.parse(localStorage.getItem("hiqmaCart")) || {}; } catch (e) {}
+
+function isOpen() {
+  const now = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+  const { openTime: o, closeTime: c } = BUSINESS;
+  return o < c ? now >= o && now < c : now >= o || now < c;
+}
+const clock = t => { const [h, m] = t.split(":").map(Number); return (h % 12 || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? " am" : " pm"); };
+function status() {
+  const open = isOpen();
+  $("badge").textContent = open ? "Open" : "Closed";
+  $("badge").className = "badge" + (open ? "" : " closed");
+}
+function sums() {
+  const items = live.filter(m => cart[m.name] > 0);
+  const food = items.reduce((s, m) => s + m.price * cart[m.name], 0);
+  const count = items.reduce((s, m) => s + cart[m.name], 0);
+  const area = DELIVERY_AREAS[$("area").value] || DELIVERY_AREAS[0];
+  const free = BUSINESS.freeDeliveryOver > 0 && food >= BUSINESS.freeDeliveryOver;
+  const fee = free ? 0 : area.fee;
+  return { items, food, count, area, fee, total: food + fee };
+}
+function hint(food) {
+  const { minimumOrder: min, freeDeliveryOver: free } = BUSINESS;
+  if (food < min) return "Add " + tk(min - food) + " more to reach the minimum order";
+  if (free > 0) return food >= free ? "You get free delivery" : "Add " + tk(free - food) + " for free delivery";
+  return "";
+}
+const stepper = m => {
+  const i = MENU.indexOf(m);
+  return `<span class="qty"><button data-i="${i}" data-d="-1" aria-label="Remove one ${esc(m.name)}">−</button><b>${cart[m.name]}</b><button data-i="${i}" data-d="1" aria-label="Add one ${esc(m.name)}">+</button></span>`;
+};
+function render() {
+  $("tabs").innerHTML = ["All", ...CATEGORIES].map(c => `<button data-cat="${esc(c)}" class="${c === cat ? "gold" : ""}">${esc(c)}</button>`).join("");
+  $("dishes").innerHTML = live.filter(m => cat === "All" || m.category === cat).map(m => `
+    <article class="dish"><div class="pic">${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.name)}">` : esc(m.emoji)}</div>
+    <div class="body"><h3>${esc(m.name)}</h3><p>${esc(m.description)}</p>
+    <div class="row"><span class="price">${tk(m.price)}</span>${cart[m.name] ? stepper(m) : `<button class="gold" data-i="${MENU.indexOf(m)}" data-d="1">Add</button>`}</div></div></article>`).join("");
+  const s = sums();
+  $("cart").innerHTML = s.items.length
+    ? s.items.map(m => `<div class="line row"><span>${esc(m.name)}<br><b>${tk(m.price * cart[m.name])}</b></span>${stepper(m)}</div>`).join("")
+    : `<p class="hint">Your cart is empty. Add a dish from the menu.</p>`;
+  $("totals").innerHTML = s.items.length
+    ? `<p class="hint">${hint(s.food)}</p><div class="row"><span>Food</span><span>${tk(s.food)}</span></div><div class="row"><span>Delivery</span><span>${s.fee ? tk(s.fee) : "Free"}</span></div><div class="row"><span>Total</span><span>${tk(s.total)}</span></div>`
+    : "";
+  $("cartTop").textContent = `Cart (${s.count})`;
+  $("bar").hidden = !s.count;
+  $("barTotal").textContent = `${s.count} ${s.count === 1 ? "item" : "items"}, ${tk(s.food)}`;
+  $("barHint").textContent = hint(s.food);
+  try { localStorage.setItem("hiqmaCart", JSON.stringify(cart)); } catch (e) {}
+}
+function reset() { $("out").hidden = true; $("msg").textContent = ""; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.cat) { cat = b.dataset.cat; render(); }
+  if (b.dataset.d) {
+    const n = MENU[b.dataset.i].name;
+    cart[n] = Math.max(0, (cart[n] || 0) + Number(b.dataset.d));
+    reset(); render();
+  }
+});
+function orderText() {
+  const v = id => $(id).value.trim(), s = sums();
+  const stop = t => { $("msg").textContent = t; return null; };
+  if (!s.items.length) return stop("Add at least one dish first.");
+  if (s.food < BUSINESS.minimumOrder) return stop("The minimum order is " + tk(BUSINESS.minimumOrder) + ".");
+  if (!v("name") || !v("address")) return stop("Enter your name and address.");
+  if (!/^(\+?88)?01[3-9]\d{8}$/.test(v("phone").replace(/[\s-]/g, ""))) return stop("Enter a valid 11-digit mobile number.");
+  const text = [
+    `New order for ${BUSINESS.name}`,
+    ...s.items.map(m => `${cart[m.name]} x ${m.name} = ${tk(cart[m.name] * m.price)}`),
+    `Food: ${tk(s.food)}`, `Delivery: ${tk(s.fee)}`, `Total: ${tk(s.total)}`,
+    `Name: ${v("name")}`, `Phone: ${v("phone")}`, `Address: ${v("address")}, ${s.area.area}`,
+    `Payment: ${v("pay")}`, `Note: ${v("note") || "none"}`,
+    ...(isOpen() ? [] : ["(Sent while the kitchen was closed)"])
+  ].join("\n");
+  $("out").value = text; $("out").hidden = false;
+  return text;
+}
+$("send").onclick = () => {
+  const t = orderText();
+  if (!t) return;
+  window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
+  $("msg").textContent = "Press send in WhatsApp to place your order. If it didn’t open, copy the text and send it to us.";
+};
+$("copy").onclick = () => {
+  const t = orderText();
+  if (!t) return;
+  const fail = () => { $("out").select(); $("msg").textContent = "Select the text below and copy it."; };
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(() => $("msg").textContent = "Order copied.", fail) : fail();
+};
+$("cartTop").onclick = $("cartBar").onclick = () => { if (!isOpen()) $("msg").textContent = "We’re closed now. We’ll confirm your order after we open."; $("drawer").showModal(); };
+$("close").onclick = () => $("drawer").close();
+$("area").innerHTML = DELIVERY_AREAS.map((a, i) => `<option value="${i}">${esc(a.area)} (${tk(a.fee)})</option>`).join("");
+$("area").onchange = () => { reset(); render(); };
+$("brand").textContent = BUSINESS.name;
+$("tagline").textContent = BUSINESS.tagline;
+$("foot").innerHTML = `<h3>${esc(BUSINESS.name)}</h3><p>${esc(BUSINESS.location)}<br>Open ${clock(BUSINESS.openTime)} to ${clock(BUSINESS.closeTime)}<br>Call <a href="tel:${esc(BUSINESS.phone)}">${esc(BUSINESS.phone)}</a></p>`;
+status(); setInterval(status, 60000); render();
+</script>
+</body>
+</html>
